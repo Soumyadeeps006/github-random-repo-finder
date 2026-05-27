@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Random Repository Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="container">
+        <h1>GitHub Random Repository Finder</h1>
+        <section class="controls">
+            <label for="language-select">Select Language:</label>
+            <select id="language-select">
+                <option value="JavaScript">JavaScript</option>
+                <option value="Python">Python</option>
+                <option value="Java">Java</option>
+                <option value="C++">C++</option>
+                <option value="Go">Go</option>
+                <option value="Rust">Rust</option>
+                <option value="TypeScript">TypeScript</option>
+                <option value="Ruby">Ruby</option>
+                <option value="PHP">PHP</option>
+            </select>
+            <button id="fetch-btn" class="primary">Fetch Random Repo</button>
+        </section>
+        <section id="status" class="status hidden"></section>
+        <section id="repo-card" class="repo-card hidden">
+            <h2 id="repo-name"></h2>
+            <p id="repo-description"></p>
+            <div class="stats">
+                <span>⭐ <span id="repo-stars"></span></span>
+                <span>🍴 <span id="repo-forks"></span></span>
+                <span>🐞 <span id="repo-issues"></span></span>
+            </div>
+            <a id="repo-link" href="#" target="_blank" rel="noopener">View on GitHub</a>
+            <button id="refresh-btn" class="secondary">Refresh</button>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
