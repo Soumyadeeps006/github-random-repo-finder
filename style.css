@@ -1,0 +1,159 @@
+/* style.css - GitHub Random Repository Finder */
+/* Gradient background, dark mode, glassmorphism card */
+
+:root {
+  --font-family: 'Inter', sans-serif;
+  --bg-gradient: linear-gradient(135deg, #ffe5e5, #ffd9e6);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-backdrop: blur(12px);
+  --primary: #ffd9e6; /* whitish pink */
+  --secondary: #ff8fa3; /* deeper pink */
+  --text-primary: #2b1a1a;
+  --text-muted: #5a4a4a;
+  --border-radius: 12px;
+  --transition: 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  background: var(--bg-gradient);
+  overflow-x: hidden;
+}
+
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+select, button {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+select {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  appearance: none;
+  min-width: 150px;
+}
+
+button.primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+button.secondary {
+  background: var(--secondary);
+  color: #ffffff;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.status.hidden { display: none; }
+
+.repo-card {
+  width: 100%;
+  max-width: 720px;
+  background: var(--card-bg);
+  backdrop-filter: var(--card-backdrop);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  text-align: left;
+  transition: var(--transition);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.repo-card.hidden { display: none; }
+
+.repo-name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+.repo-description {
+  margin: 0.75rem 0;
+  color: var(--text-muted);
+}
+
+.repo-stats {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+
+.repo-stats span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Simple loading spinner */
+.spinner {
+  border: 4px solid rgba(255,255,255,0.1);
+  border-top: 4px solid var(--primary);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 480px) {
+  .controls { flex-direction: column; }
+  .repo-stats { gap: 0.8rem; }
+}
